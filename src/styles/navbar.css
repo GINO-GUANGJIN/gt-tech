@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+}
+
+/* Frosted background lives on a pseudo-element: a backdrop-filter on the
+   header itself would become the containing block for the fixed mobile menu. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--nav-height);
+  z-index: -1;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.navbar--solid::before {
+  background: rgba(16, 24, 32, 0.78);
+  border-bottom-color: var(--color-border);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--nav-height);
+}
+
+.navbar__brand {
+  display: inline-flex;
+  margin-right: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* Logo lockup (shared with footer) */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.logo img {
+  flex-shrink: 0;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo__name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo__sub {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Desktop links */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: rgba(27, 38, 51, 0.4);
+  border: 1px solid var(--color-border);
+}
+
+.navbar__link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+.navbar__link:hover {
+  color: var(--color-text);
+}
+
+.navbar__link.is-active {
+  color: var(--color-text);
+  background: rgba(49, 140, 231, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(49, 140, 231, 0.3);
+}
+
+.navbar__link:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* Hamburger */
+.navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: rgba(27, 38, 51, 0.5);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.navbar__toggle:hover {
+  background: rgba(27, 38, 51, 0.9);
+}
+
+/* Mobile menu panel */
+.mobile-menu {
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  overflow-y: auto;
+  background: rgba(16, 24, 32, 0.97);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  border-top: 1px solid var(--color-border);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.mobile-menu__links li {
+  animation: menu-in 0.5s var(--ease) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-snug);
+  transition: color var(--duration) var(--ease);
+}
+
+.mobile-menu__link:hover,
+.mobile-menu__link.is-active {
+  color: var(--color-text);
+}
+
+.mobile-menu__link.is-active::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent);
+}
+
+.mobile-menu__cta {
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 960px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: grid;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo__sub {
+    display: none;
+  }
+}
